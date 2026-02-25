@@ -32,8 +32,36 @@ namespace oop03
 
             //  (Dependency)
             #endregion
+            #region question2
+            //a) A parent class has a protected field. Can a child class in a different assembly access it?         
+            // Yes, a child(derived) class in a different assembly can access the protected field — but only through inheritance
+            //What about through an object instance from outside?
+            // No, it cannot be accessed through an object instance from outside the class hierarchy.
 
-            #endregion
-        }
+
+            //b) Difference between protected internal and private protected:
+            //protected internal:Same assembly OR derived class (even in another assembly).
+            //private protected:Same assembly AND derived class only.
+
+
+
+            // c) What does sealed do?
+            // When applied to a class:
+            // Prevents inheritance.
+            //No class can derive from it
+
+            //When applied to a method:
+            //Prevents overriding in further derived classes.
+            //It must be used with override.
+
+
+             //d) Can you create an object from a sealed class using new?
+             // Yes, you can.
+            //sealed only prevents inheritance — it does NOT prevent object creation.
+
+
+        #endregion
+    #endregion
+    }
     }
 }
