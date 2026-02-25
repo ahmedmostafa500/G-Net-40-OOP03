@@ -55,13 +55,37 @@ namespace oop03
             //It must be used with override.
 
 
-             //d) Can you create an object from a sealed class using new?
-             // Yes, you can.
+            //d) Can you create an object from a sealed class using new?
+            // Yes, you can.
             //sealed only prevents inheritance — it does NOT prevent object creation.
 
 
-        #endregion
-    #endregion
-    }
+            #endregion
+            #endregion
+            #region part2
+            Cinema cinema = new Cinema("VIP Cinema");
+
+            cinema.OpenCinema();
+
+            // Create tickets
+            Ticket t1 = new StandardTicket("Inception", 120m, "A-5");
+            Ticket t2 = new VIPTicket("Avengers", 150m, true);
+            Ticket t3 = new IMAXTicket("Dune", 180m, false);
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+
+            Console.WriteLine("\n========== Statistics ==========");
+            Console.WriteLine("Total Tickets Created: " + Ticket.GetTotalTickets());
+
+            Console.WriteLine("\nBooking Ref 1: " + BookingHelper.GenerateBookingReference());
+            Console.WriteLine("Booking Ref 2: " + BookingHelper.GenerateBookingReference());
+
+            cinema.CloseCinema();
+            #endregion
+        }
     }
 }
